@@ -1,0 +1,49 @@
+{
+    "name": "dsh-channel-bridges",
+    "version": "0.1.0",
+    "description": "Chat-channel bridges for DeepSeek Harness: talk to your DSH agent from Feishu and WeChat, with interactive cards and cross-channel approvals",
+    "type": "module",
+    "main": "lib/index.js",
+    "exports": {
+        ".": "./lib/index.js",
+        "./interaction": "./lib/interaction-bridge.js",
+        "./feishu": "./lib/feishu-bridge.js",
+        "./weixin": "./lib/weixin-bridge.js",
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "lib",
+        "README.md",
+        "cordis.patch.yml",
+        "setup-feishu.mjs",
+        "setup-weixin.mjs"
+    ],
+    "license": "MIT",
+    "keywords": [
+        "dsh",
+        "deepseek-harness",
+        "feishu",
+        "lark",
+        "weixin",
+        "wechat",
+        "bridge",
+        "chat",
+        "agent",
+        "channel"
+    ],
+    "dependencies": {
+        "@deepseek-ai/cordis": "^4.0.1",
+        "@deepseek-ai/dsh-agent": "^0.1.0-rc.6",
+        "@deepseek-ai/dsh-llm": "^0.1.0-rc.6",
+        "@deepseek-ai/dsh-session": "^0.1.0-rc.6",
+        "@deepseek-ai/dsh-user-questions": "^0.1.0-rc.6",
+        "@deepseek-ai/schemastery": "^3.18.1",
+        "@larksuiteoapi/node-sdk": "^1.73.0",
+        "qrcode": "^1.5.4"
+    },
+    "dsh": {
+        "bundle": {
+            "patch": "./cordis.patch.yml"
+        }
+    }
+}

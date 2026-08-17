@@ -1,0 +1,12 @@
+# dsh-channel-bridges bundle 默认层：插入三个通道桥接插件。
+# 顺序很重要：interaction-bridge 必须先于 feishu/weixin（它们 inject ctx.interactionBridge）。
+# 凭证（appId/appSecret 等）留空——安装后在你的 profile 的 cordis.patch.yml 里
+# 对对应 id 做 config override 填入，或运行 setup-feishu / setup-weixin 脚本自动写入。
+# 若只用一个通道，可在你自己的 patch 里 disable 另一个（- id: weixin-bridge / disabled: true）。
+- insert:
+    - id: interaction-bridge
+      name: 'dsh-channel-bridges/interaction'
+    - id: feishu-bridge
+      name: 'dsh-channel-bridges/feishu'
+    - id: weixin-bridge
+      name: 'dsh-channel-bridges/weixin'
